@@ -44,7 +44,7 @@ app.put('/Hotel/:id', async (req, res) => {
     const data = req.body;
 
     try {
-        const hotel = await db.Hootel.findByPk(id);
+        const hotel = await db.Hotel.findByPk(id);
 
         if (!hotel) {
             return res.status(404).send({ message: 'Hotel not found' });
