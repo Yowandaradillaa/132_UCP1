@@ -58,3 +58,36 @@ app.put('/Hotel/:id', async (req, res) => {
     }
 });
 
+
+app.delete('/Hotel/:id', async (req, res) => {
+    const id = req.params.id;
+
+    try {
+        const hotel = await db.Hotel.findByPk(id);
+
+        if (!hotel) {
+            return res.status(404).send({ message: 'Hotel not found' });
+        }
+
+        await hotel.destroy();
+        res.send({ message: 'Hotel deleted successfully' });
+
+    } catch (error) {
+        res.send({ message: error.message });
+    }
+});
+
+
+app.delete('/Hotel/:id', async (req, res) => {
+    const id = req.params.id;
+    try {
+        const hotel = await db.Hotel.findByPk(id);
+        if (!hotel) {
+            return res.status(404).send({ message: 'Hotel not found' });
+        }
+        await hotel.destroy();
+        res.send({message: 'Hotel deleted successfully'});
+    } catch (error) {
+        res.status(500).send(err);
+    }
+});
