@@ -20,3 +20,23 @@ db.sequelize.sync()
     console.log(err);
   });
 
+  app.post('/Hotel', async (req, res) => {
+  const data = req.body;
+  try {
+    const hotel = await db.Hotel.create(data);
+    res.send(hotel);
+  } catch (error) {
+    res.send({ message: error.message });
+  }
+});
+
+    app.get('/Hotel', async (req, res) => {
+    try {
+        const hotel = await db.Hotel.findAll();
+        res.send(hotel);
+    } catch (error) {
+        res.send({ message: error.message });
+    }
+});
+
+
