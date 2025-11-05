@@ -1,5 +1,5 @@
 module.exports = (sequelize, DataTypes) => {
-    const Komik = sequelize.define('Hotel', {
+    const Hotel = sequelize.define('Hotel', {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
@@ -25,10 +25,11 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.DATE,
             allowNull: false
         }
-    }, {
+        }, {
         tableName: 'Hotel',
         freezeTableName: true,
         timestamps: true
         });
+
     return Hotel;
     };
